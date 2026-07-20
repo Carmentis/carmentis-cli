@@ -1,3 +1,10 @@
+## [1.22.1](https://github.com/Carmentis/carmentis-cli/compare/v1.22.0...v1.22.1) (2026-07-20)
+
+
+### Bug Fixes
+
+* updated lists of nodes ([72a9345](https://github.com/Carmentis/carmentis-cli/commit/72a934588a3d7e6dc7b39c76b009eccc7007f17d))
+
 # [1.22.0](https://github.com/Carmentis/carmentis-cli/compare/v1.21.0...v1.22.0) (2026-06-24)
 
 
