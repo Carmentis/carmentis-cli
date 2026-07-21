@@ -5,3 +5,4 @@ dist
 dist/**/*.js
 dist/**
 key.json
+*.bat

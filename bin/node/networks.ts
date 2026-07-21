@@ -4,7 +4,7 @@ const networks: NetworksFile = {
     "devnet": {
         "abciDockerImageLabel": 'devnet',
         "nodes": {
-            "node1.server1.devnet.carmentis.io": {
+            "node0.server0.devnet.carmentis.io": {
                 "hostname": "node0.server0.devnet.carmentis.io",
                 "rpcEndpoint": "https://node0.server0.devnet.carmentis.io",
                 "p2pEndpoint": "node0.server0.devnet.carmentis.io:26656",

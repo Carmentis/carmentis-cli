@@ -328,7 +328,7 @@ export class NodeConfigParamsResolver extends AbstractNodeConfigParamsResolver {
         return (await input({
             message:
                 "Indicate the height from which we should trust the blockchain (positive number or 'last' for latest block):",
-            default: this.options.trustHeight ?? 'last',
+            default: this.options.trustHeight ?? '2',
             required: true,
             validate: (value: string) => {
                 if (value === 'last') return true;

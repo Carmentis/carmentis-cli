@@ -15,7 +15,7 @@ export abstract class AbstractNodeConfigParamsResolver {
     protected async askMinimumGasPriceAccepted() {
         const minGas = await input({
             message: 'You have the possibility to reject microblocks having lower than a specified gas price. Enter your minimum gas price accepted by the node (e.g., 0.1 CMTS, 100 CMTS):',
-            default: "0.01 CMTS",
+            default: "0.001 CMTS",
             validate: (value: string) => {
                 CMTSToken.parse(value);
                 return true;
