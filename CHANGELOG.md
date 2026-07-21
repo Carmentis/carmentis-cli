@@ -1,3 +1,10 @@
+## [1.22.2](https://github.com/Carmentis/carmentis-cli/compare/v1.22.1...v1.22.2) (2026-07-21)
+
+
+### Bug Fixes
+
+* updated some default value, fixed a devnet entry ([3184f7e](https://github.com/Carmentis/carmentis-cli/commit/3184f7e099f4f29819c12c3b42f66f04cbf3e02e))
+
 ## [1.22.1](https://github.com/Carmentis/carmentis-cli/compare/v1.22.0...v1.22.1) (2026-07-20)
 
 
