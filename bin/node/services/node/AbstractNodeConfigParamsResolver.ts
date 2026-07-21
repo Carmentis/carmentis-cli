@@ -14,7 +14,7 @@ export abstract class AbstractNodeConfigParamsResolver {
 
     protected async askMinimumGasPriceAccepted() {
         const minGas = await input({
-            message: 'You have the possibility to reject microblocks having lower than a specified gas price. Enter your minimum gas price accepted by the node (e.g., 0.1 CMTS, 100 CMTS):',
+            message: 'You have the possibility to reject microblocks having lower than a specified gas price. Enter your minimum gas price accepted by the node (e.g., 0.1 CMTS, 100 CMTS):\n',
             default: "0.001 CMTS",
             validate: (value: string) => {
                 CMTSToken.parse(value);
@@ -93,7 +93,7 @@ export abstract class AbstractNodeConfigParamsResolver {
         return (
             this.options.exposedRpcEndpoint ||
             input({
-                message: 'Enter the endpoint where one can contact the RPC interface of your node (https://example.com or http://example.com:26657):',
+                message: 'Enter the endpoint where one can contact the RPC interface of your node (https://example.com or http://example.com:26657):\n',
                 required: true,
                 default: `https://${nodeDomainName}`,
                 validate: (value: string) => {
@@ -107,7 +107,7 @@ export abstract class AbstractNodeConfigParamsResolver {
     protected askExternalP2PAddr(nodeDomainName: string) {
         return (
             input({
-                message: 'Enter the TCP endpoint where one can contact the P2P interface of your node (example: tcp://example.com:26656)',
+                message: 'Enter the TCP endpoint where one can contact the P2P interface of your node (example: tcp://example.com:26656)\n',
                 required: true,
                 default: `tcp://${nodeDomainName}:26656`
             })
@@ -118,7 +118,7 @@ export abstract class AbstractNodeConfigParamsResolver {
         return (
             this.options.exposedP2pEndpoint ||
             input({
-                message: 'Enter the endpoint where one can contact the P2P interface of your node',
+                message: 'Enter the endpoint where one can contact the P2P interface of your node\n',
                 required: true,
             })
         );

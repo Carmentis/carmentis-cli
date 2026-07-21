@@ -327,8 +327,8 @@ export class NodeConfigParamsResolver extends AbstractNodeConfigParamsResolver {
     private async askTrustHeight(): Promise<number|'last'> {
         return (await input({
             message:
-                "Indicate the height from which we should trust the blockchain (positive number or 'last' for latest block):",
-            default: this.options.trustHeight ?? '2',
+                "Indicate the height from which we should trust the blockchain (positive number or 'last' for latest block):\n",
+            default: this.options.trustHeight ?? 2,
             required: true,
             validate: (value: string) => {
                 if (value === 'last') return true;
@@ -344,7 +344,7 @@ export class NodeConfigParamsResolver extends AbstractNodeConfigParamsResolver {
 
     private async askToContinueWithoutGenesis() {
         return (await confirm({
-            message: 'Genesis not provided by the RPC node. Do you want to continue without it?',
+            message: 'Genesis not provided by the RPC node. Do you want to continue without it?\n',
             default: false,
         })) as boolean;
     }
