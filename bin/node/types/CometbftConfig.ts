@@ -106,7 +106,7 @@ export const CometBFTStateSyncSchema = v.object({
     rpc_servers: v.optional(v.string(), ""),
     trust_height: v.optional(v.number(), 0),
     trust_hash: v.optional(v.string(), ""),
-    trust_period: v.optional(v.string(), "168h0m0s"),
+    trust_period: v.optional(v.string(), "1000h0m0s"),
     discovery_time: v.optional(v.string(), "15s"),
     temp_dir: v.optional(v.string(), ""),
     chunk_request_timeout: v.optional(v.string(), "10s"),

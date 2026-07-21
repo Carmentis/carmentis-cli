@@ -51,7 +51,7 @@ export abstract class AbstractNodeConfigParamsResolver {
         return (
             this.options.moniker ||
             input({
-                message: 'Enter the name of your node',
+                message: 'Enter the name of your node (all-lowercase names are recommended):\n',
                 required: true,
                 validate: (value: string) => typeof value === 'string' && value.length > 0 && value.trim().length > 0,
             })
