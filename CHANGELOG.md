@@ -1,3 +1,10 @@
+## [1.22.4](https://github.com/Carmentis/carmentis-cli/compare/v1.22.3...v1.22.4) (2026-07-21)
+
+
+### Bug Fixes
+
+* higher trust_period, minor prompt update for the node name ([b491b25](https://github.com/Carmentis/carmentis-cli/commit/b491b25fc22c8aa86b4c251f09c11f4d7fae5c09))
+
 ## [1.22.3](https://github.com/Carmentis/carmentis-cli/compare/v1.22.2...v1.22.3) (2026-07-21)
 
 
