@@ -1,3 +1,10 @@
+## [1.22.3](https://github.com/Carmentis/carmentis-cli/compare/v1.22.2...v1.22.3) (2026-07-21)
+
+
+### Bug Fixes
+
+* fixed the height type, added newlines when default values are shown ([5fa2d7c](https://github.com/Carmentis/carmentis-cli/commit/5fa2d7ccb67a15447fe6018b2f17f2a597439b6c))
+
 ## [1.22.2](https://github.com/Carmentis/carmentis-cli/compare/v1.22.1...v1.22.2) (2026-07-21)
 
 
