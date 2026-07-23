@@ -115,11 +115,11 @@ export class NodeConfigParamsResolver extends AbstractNodeConfigParamsResolver {
                     console.warn("No RPC servers selected for state sync: state sync disabled.");
                 } else {
                     // if the provided trust height is 'last', use the first servers
-                    const chosenRpcServer = chosenRpcServersForStateSync[0];
-                    const fetcher = NodeInfoFetcher.createFromNode(chosenRpcServer);
                     specifiedTrustHeight = await this.askTrustHeight();
 
                     if (specifiedTrustHeight === 'last') {
+                        const chosenRpcServer = chosenRpcServersForStateSync[0];
+                        const fetcher = NodeInfoFetcher.createFromNode(chosenRpcServer);
                         const response = await fetcher.fetchLastHeightAndHash();
                         if (response !== undefined) {
                             const {
@@ -130,14 +130,18 @@ export class NodeConfigParamsResolver extends AbstractNodeConfigParamsResolver {
                             trustHash = latest_block_hash;
                         }
                     } else {
-                        const response = await fetcher.fetchHashFromHeight(specifiedTrustHeight);
-                        if (response !== undefined) {
-                            const {
-                                block_height,
-                                block_hash
-                            } = response;
-                            trustHash = block_hash;
-                            trustHeight = block_height;
+                        for (const chosenRpcServer of chosenRpcServersForStateSync) {
+                            const fetcher = NodeInfoFetcher.createFromNode(chosenRpcServer);
+                            const response = await fetcher.fetchHashFromHeight(specifiedTrustHeight);
+                            if (response !== undefined) {
+                                const {
+                                    block_height,
+                                    block_hash
+                                } = response;
+                                trustHash = block_hash;
+                                trustHeight = block_height;
+                                break;
+                            }
                         }
                     }
                     if (trustHeight !== undefined && trustHash !== undefined) {
