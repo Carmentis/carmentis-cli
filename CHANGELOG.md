@@ -1,3 +1,10 @@
+## [1.22.5](https://github.com/Carmentis/carmentis-cli/compare/v1.22.4...v1.22.5) (2026-07-23)
+
+
+### Bug Fixes
+
+* use all selected RPC servers to find trusted hash ([d000db4](https://github.com/Carmentis/carmentis-cli/commit/d000db490f34b15236f257bdbdcf94edc0c91871))
+
 ## [1.22.4](https://github.com/Carmentis/carmentis-cli/compare/v1.22.3...v1.22.4) (2026-07-21)
 
 
