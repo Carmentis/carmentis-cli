@@ -1,3 +1,10 @@
+## [1.22.6](https://github.com/Carmentis/carmentis-cli/compare/v1.22.5...v1.22.6) (2026-08-06)
+
+
+### Bug Fixes
+
+* added Ares to the list of testnet nodes ([a0a3632](https://github.com/Carmentis/carmentis-cli/commit/a0a363299836e37e06b107961dac4e95b7994972))
+
 ## [1.22.5](https://github.com/Carmentis/carmentis-cli/compare/v1.22.4...v1.22.5) (2026-07-23)
 
 
