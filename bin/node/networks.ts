@@ -32,7 +32,16 @@ const networks: NetworksFile = {
     },
     "testnet": {
         "abciDockerImageLabel": 'testnet',
-        "nodes": {}
+        "nodes": {
+            "ares.testnet.carmentis.io": {
+                "hostname": "ares.testnet.carmentis.io",
+                "rpcEndpoint": "https://ares.testnet.carmentis.io",
+                "p2pEndpoint": "ares.testnet.carmentis.io:26656",
+                "isGenesis": false,
+                "isSeed": false,
+                "nodeId": "4fefa9f0d683c134dd60e920a334767a3083eba8"
+            },
+        }
     },
     "mainnet": {
         "abciDockerImageLabel": 'mainnet',
