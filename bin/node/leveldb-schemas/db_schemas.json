@@ -1,0 +1,710 @@
+[
+  {
+    "name": "CHAIN_INFORMATION",
+    "id": 0,
+    "key": {
+      "type": "string",
+      "x-carmentis-type": "uint8array",
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "cborEncoding": true,
+    "value": {
+      "type": "object",
+      "properties": {
+        "height": {
+          "type": "number"
+        },
+        "lastBlockTimestamp": {
+          "type": "number"
+        },
+        "microblockCount": {
+          "type": "number"
+        },
+        "objectCounts": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "protocolVirtualBlockchainId": {
+          "type": "string",
+          "x-carmentis-type": "uint8array"
+        }
+      },
+      "required": [
+        "height",
+        "lastBlockTimestamp",
+        "microblockCount",
+        "objectCounts",
+        "protocolVirtualBlockchainId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  {
+    "name": "DATA_FILE",
+    "id": 1,
+    "key": {
+      "type": "string",
+      "x-carmentis-type": "uint8array",
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "cborEncoding": true,
+    "value": {
+      "type": "object",
+      "properties": {
+        "fileSize": {
+          "type": "number"
+        },
+        "microblockCount": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "fileSize",
+        "microblockCount"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  {
+    "name": "VB_RADIX",
+    "id": 2,
+    "key": {
+      "type": "string",
+      "x-carmentis-type": "uint8array",
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "cborEncoding": false,
+    "value": null
+  },
+  {
+    "name": "TOKEN_RADIX",
+    "id": 3,
+    "key": {
+      "type": "string",
+      "x-carmentis-type": "uint8array",
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "cborEncoding": false,
+    "value": null
+  },
+  {
+    "name": "BLOCK_INFORMATION",
+    "id": 4,
+    "key": {
+      "type": "string",
+      "x-carmentis-type": "uint8array",
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "cborEncoding": true,
+    "value": {
+      "type": "object",
+      "properties": {
+        "hash": {
+          "type": "string",
+          "x-carmentis-type": "uint8array"
+        },
+        "timestamp": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "proposerAddress": {
+          "type": "string",
+          "x-carmentis-type": "uint8array"
+        },
+        "applicationStateHashes": {
+          "type": "object",
+          "properties": {
+            "vbRadixHash": {
+              "type": "string",
+              "x-carmentis-type": "uint8array"
+            },
+            "tokenRadixHash": {
+              "type": "string",
+              "x-carmentis-type": "uint8array"
+            },
+            "radixHash": {
+              "type": "string",
+              "x-carmentis-type": "uint8array"
+            },
+            "storageHash": {
+              "type": "string",
+              "x-carmentis-type": "uint8array"
+            },
+            "appHash": {
+              "type": "string",
+              "x-carmentis-type": "uint8array"
+            }
+          },
+          "required": [
+            "vbRadixHash",
+            "tokenRadixHash",
+            "radixHash",
+            "storageHash",
+            "appHash"
+          ]
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "microblockCount": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "hash",
+        "timestamp",
+        "proposerAddress",
+        "applicationStateHashes",
+        "size",
+        "microblockCount"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  {
+    "name": "BLOCK_CONTENT",
+    "id": 5,
+    "key": {
+      "type": "string",
+      "x-carmentis-type": "uint8array",
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "cborEncoding": true,
+    "value": {
+      "type": "object",
+      "properties": {
+        "microblocks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "hash": {
+                "type": "string",
+                "x-carmentis-type": "uint8array"
+              },
+              "vbId": {
+                "type": "string",
+                "x-carmentis-type": "uint8array"
+              },
+              "vbType": {
+                "type": "number"
+              },
+              "height": {
+                "type": "number"
+              },
+              "size": {
+                "type": "number"
+              },
+              "sectionCount": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "hash",
+              "vbId",
+              "vbType",
+              "height",
+              "size",
+              "sectionCount"
+            ]
+          }
+        }
+      },
+      "required": [
+        "microblocks"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  {
+    "name": "BLOCK_MODIFIED_ACCOUNTS",
+    "id": 6,
+    "key": {
+      "type": "string",
+      "x-carmentis-type": "uint8array",
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "cborEncoding": true,
+    "value": {
+      "type": "object",
+      "properties": {
+        "modifiedAccounts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "x-carmentis-type": "uint8array"
+          }
+        }
+      },
+      "required": [
+        "modifiedAccounts"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  {
+    "name": "MICROBLOCK_VB_INFORMATION",
+    "id": 7,
+    "key": {
+      "type": "string",
+      "x-carmentis-type": "uint8array",
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "cborEncoding": true,
+    "value": {
+      "type": "object",
+      "properties": {
+        "virtualBlockchainId": {
+          "type": "string",
+          "x-carmentis-type": "uint8array"
+        },
+        "virtualBlockchainType": {
+          "type": "number"
+        },
+        "header": {
+          "type": "object",
+          "properties": {
+            "magicString": {
+              "const": "CMTS"
+            },
+            "microblockType": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "previousHash": {
+              "type": "string",
+              "x-carmentis-type": "uint8array"
+            },
+            "timestamp": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "gas": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "gasPrice": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "bodyHash": {
+              "type": "string",
+              "x-carmentis-type": "uint8array"
+            },
+            "feesPayerAccount": {
+              "type": "string",
+              "x-carmentis-type": "uint8array"
+            }
+          },
+          "required": [
+            "magicString",
+            "microblockType",
+            "height",
+            "previousHash",
+            "timestamp",
+            "gas",
+            "gasPrice",
+            "bodyHash",
+            "feesPayerAccount"
+          ]
+        }
+      },
+      "required": [
+        "virtualBlockchainId",
+        "virtualBlockchainType",
+        "header"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  {
+    "name": "MICROBLOCK_STORAGE",
+    "id": 8,
+    "key": {
+      "type": "string",
+      "x-carmentis-type": "uint8array",
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "cborEncoding": true,
+    "value": {
+      "type": "object",
+      "properties": {
+        "fileIdentifier": {
+          "type": "number"
+        },
+        "offset": {
+          "type": "number"
+        },
+        "size": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "fileIdentifier",
+        "offset",
+        "size"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  {
+    "name": "VIRTUAL_BLOCKCHAIN_STATE",
+    "id": 9,
+    "key": {
+      "type": "string",
+      "x-carmentis-type": "uint8array",
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "cborEncoding": true,
+    "value": null
+  },
+  {
+    "name": "ACCOUNT_STATE",
+    "id": 10,
+    "key": {
+      "type": "string",
+      "x-carmentis-type": "uint8array",
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "cborEncoding": true,
+    "value": {
+      "type": "object",
+      "properties": {
+        "height": {
+          "type": "number"
+        },
+        "balance": {
+          "type": "number"
+        },
+        "lastHistoryHash": {
+          "type": "string",
+          "x-carmentis-type": "uint8array"
+        },
+        "locks": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": 0
+                  },
+                  "lockedAmountInAtomics": {
+                    "type": "number"
+                  },
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "escrowIdentifier": {
+                        "type": "string",
+                        "x-carmentis-type": "uint8array"
+                      },
+                      "fundEmitterAccountId": {
+                        "type": "string",
+                        "x-carmentis-type": "uint8array"
+                      },
+                      "transferAuthorizerAccountId": {
+                        "type": "string",
+                        "x-carmentis-type": "uint8array"
+                      },
+                      "startTimestamp": {
+                        "type": "number"
+                      },
+                      "durationDays": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "escrowIdentifier",
+                      "fundEmitterAccountId",
+                      "transferAuthorizerAccountId",
+                      "startTimestamp",
+                      "durationDays"
+                    ]
+                  }
+                },
+                "required": [
+                  "type",
+                  "lockedAmountInAtomics",
+                  "parameters"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": 1
+                  },
+                  "lockedAmountInAtomics": {
+                    "type": "number"
+                  },
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "initialVestedAmountInAtomics": {
+                        "type": "number"
+                      },
+                      "cliffStartTimestamp": {
+                        "type": "number"
+                      },
+                      "cliffDurationDays": {
+                        "type": "number"
+                      },
+                      "vestingDurationDays": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "initialVestedAmountInAtomics",
+                      "cliffStartTimestamp",
+                      "cliffDurationDays",
+                      "vestingDurationDays"
+                    ]
+                  }
+                },
+                "required": [
+                  "type",
+                  "lockedAmountInAtomics",
+                  "parameters"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": 2
+                  },
+                  "lockedAmountInAtomics": {
+                    "type": "number"
+                  },
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "validatorNodeId": {
+                        "type": "string",
+                        "x-carmentis-type": "uint8array"
+                      },
+                      "plannedUnlockAmountInAtomics": {
+                        "type": "number"
+                      },
+                      "plannedUnlockTimestamp": {
+                        "type": "number"
+                      },
+                      "slashed": {
+                        "type": "boolean"
+                      },
+                      "plannedSlashingAmountInAtomics": {
+                        "type": "number"
+                      },
+                      "plannedSlashingTimestamp": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "validatorNodeId",
+                      "plannedUnlockAmountInAtomics",
+                      "plannedUnlockTimestamp",
+                      "slashed",
+                      "plannedSlashingAmountInAtomics",
+                      "plannedSlashingTimestamp"
+                    ]
+                  }
+                },
+                "required": [
+                  "type",
+                  "lockedAmountInAtomics",
+                  "parameters"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "required": [
+        "height",
+        "balance",
+        "lastHistoryHash",
+        "locks"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  {
+    "name": "ACCOUNT_HISTORY",
+    "id": 11,
+    "key": {
+      "type": "string",
+      "x-carmentis-type": "uint8array",
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "cborEncoding": true,
+    "value": null
+  },
+  {
+    "name": "ACCOUNT_BY_PUBLIC_KEY",
+    "id": 12,
+    "key": {
+      "type": "string",
+      "x-carmentis-type": "uint8array",
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "cborEncoding": true,
+    "value": {
+      "type": "object",
+      "properties": {
+        "accountHash": {
+          "type": "string",
+          "x-carmentis-type": "uint8array"
+        }
+      },
+      "required": [
+        "accountHash"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  {
+    "name": "ACCOUNTS_WITH_VESTING_LOCKS",
+    "id": 13,
+    "key": {
+      "type": "string",
+      "x-carmentis-type": "uint8array",
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "cborEncoding": false,
+    "value": null
+  },
+  {
+    "name": "ACCOUNTS_WITH_STAKING_LOCKS",
+    "id": 14,
+    "key": {
+      "type": "string",
+      "x-carmentis-type": "uint8array",
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "cborEncoding": false,
+    "value": null
+  },
+  {
+    "name": "ESCROWS",
+    "id": 15,
+    "key": {
+      "type": "string",
+      "x-carmentis-type": "uint8array",
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "cborEncoding": true,
+    "value": {
+      "type": "object",
+      "properties": {
+        "payerAccount": {
+          "type": "string",
+          "x-carmentis-type": "uint8array"
+        },
+        "payeeAccount": {
+          "type": "string",
+          "x-carmentis-type": "uint8array"
+        },
+        "agentAccount": {
+          "type": "string",
+          "x-carmentis-type": "uint8array"
+        }
+      },
+      "required": [
+        "payerAccount",
+        "payeeAccount",
+        "agentAccount"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  {
+    "name": "VALIDATOR_SET",
+    "id": 16,
+    "key": {
+      "type": "string",
+      "x-carmentis-type": "uint8array",
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "cborEncoding": true,
+    "value": {
+      "type": "object",
+      "properties": {
+        "validatorNodeHash": {
+          "type": "string",
+          "x-carmentis-type": "uint8array"
+        },
+        "publicKeyType": {
+          "type": "string"
+        },
+        "publicKeyBytes": {
+          "type": "string",
+          "x-carmentis-type": "uint8array"
+        },
+        "votingPower": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "validatorNodeHash",
+        "publicKeyType",
+        "publicKeyBytes",
+        "votingPower"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  {
+    "name": "MERKLE_NODE",
+    "id": 17,
+    "key": {
+      "type": "string",
+      "x-carmentis-type": "uint8array",
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "cborEncoding": false,
+    "value": null
+  },
+  {
+    "name": "GENESIS_SEED",
+    "id": 18,
+    "key": {
+      "type": "string",
+      "x-carmentis-type": "uint8array",
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "cborEncoding": false,
+    "value": null
+  },
+  {
+    "name": "VALIDATOR_NODE_INDEX",
+    "id": 19,
+    "key": {
+      "type": "string",
+      "x-carmentis-type": "uint8array",
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "cborEncoding": false,
+    "value": null
+  },
+  {
+    "name": "COMET_KEY_INDEX",
+    "id": 20,
+    "key": {
+      "type": "string",
+      "x-carmentis-type": "uint8array",
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "cborEncoding": false,
+    "value": null
+  }
+]
