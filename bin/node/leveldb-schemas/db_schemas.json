@@ -557,20 +557,8 @@
       "x-carmentis-type": "uint8array",
       "$schema": "http://json-schema.org/draft-07/schema#"
     },
-    "cborEncoding": true,
-    "value": {
-      "type": "object",
-      "properties": {
-        "accountHash": {
-          "type": "string",
-          "x-carmentis-type": "uint8array"
-        }
-      },
-      "required": [
-        "accountHash"
-      ],
-      "$schema": "http://json-schema.org/draft-07/schema#"
-    }
+    "cborEncoding": false,
+    "value": null
   },
   {
     "name": "ACCOUNTS_WITH_VESTING_LOCKS",
@@ -686,7 +674,7 @@
     "value": null
   },
   {
-    "name": "VALIDATOR_NODE_INDEX",
+    "name": "VALIDATOR_INDEX",
     "id": 19,
     "key": {
       "type": "string",

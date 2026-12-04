@@ -51,8 +51,14 @@ function normalizeTableName(name: string): string {
     return name.replace(/_/g, '').toLocaleLowerCase('en-US');
 }
 
-function toHex(bytes: Uint8Array): string {
-    return Buffer.from(bytes).toString('hex');
+function toHex(bytes: Uint8Array, withPrefix = false): string {
+    return (
+        bytes.length ?
+            (withPrefix ? '0x' : '') +
+            Buffer.from(bytes).toString('hex')
+        :
+            ''
+    );
 }
 
 function fromHex(value: string, label: string): Uint8Array {
@@ -217,7 +223,7 @@ function parseSearchExpression(expression: string): { path: string[]; operator: 
 }
 
 function formatRecord(key: Uint8Array, value: unknown): string {
-    return `key: 0x${toHex(key)}\n${inspect(value, { colors: stdout.isTTY, depth: null, compact: false, maxArrayLength: null, maxStringLength: null })}`;
+    return `key: ${toHex(key, true)}\n${inspect(value, { colors: stdout.isTTY, depth: null, compact: false, maxArrayLength: null, maxStringLength: null })}`;
 }
 
 export class LevelDbShell {
@@ -238,7 +244,7 @@ export class LevelDbShell {
             }
             const key = normalizeTableName(schema.name);
             if (this.tables.has(key)) throw new Error(`Duplicate table name: ${schema.name}`);
-            const prefix = schema.id.toString(16).padStart(2, '0');
+            const prefix = schema.id.toString(16).padStart(2, '0').toUpperCase();
             const handle = db.sublevel(prefix, { keyEncoding: 'view', valueEncoding: 'view' }) as unknown as TableHandle;
             this.tables.set(key, { schema, handle });
         }
@@ -310,7 +316,7 @@ export class LevelDbShell {
     }
 
     private decodeValue(schema: LevelDbTableSchema, bytes: Uint8Array): unknown {
-        if (!schema.cborEncoding) return `0x${toHex(bytes)}`;
+        if (!schema.cborEncoding) return toHex(bytes, true);
         const decoded = this.decoder.decode(bytes) as unknown;
         return decodeSchemaValue(decoded, schema.value);
     }
