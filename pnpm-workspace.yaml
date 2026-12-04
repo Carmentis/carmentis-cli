@@ -1,4 +1,6 @@
 packages:
   - '.'
-onlyBuiltDependencies:
-  - cbor-extract
+minimumReleaseAge: 0
+allowBuilds:
+  cbor-extract: true
+  classic-level: true
