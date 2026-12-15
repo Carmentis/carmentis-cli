@@ -1,3 +1,18 @@
+# [1.24.0](https://github.com/Carmentis/carmentis-cli/compare/v1.23.0...v1.24.0) (2026-12-15)
+
+
+### Bug Fixes
+
+* bump CometBFT to v0.40.1 for the CLI ([764cc11](https://github.com/Carmentis/carmentis-cli/commit/764cc11e0d734fe30c9de8b1f513e358f09f22cf))
+* **deps:** remove local carmentis-sdk link from lockfile ([edba43a](https://github.com/Carmentis/carmentis-cli/commit/edba43a7e8cf6d3d796a77be98e74e3a98a27921))
+* **deps:** remove local carmentis-sdk link from package.json ([00e94f9](https://github.com/Carmentis/carmentis-cli/commit/00e94f9633a358cd42ef87f99538ad042dddc020))
+* update CLI imports to use carmentis-sdk-core ([de42824](https://github.com/Carmentis/carmentis-cli/commit/de4282475b4d51d7c52e7e227d878f7d1b9682ca))
+
+
+### Features
+
+* add CometBFT version option to CLI commands ([ffc87d3](https://github.com/Carmentis/carmentis-cli/commit/ffc87d33f38d21c02c2326354490d626cc94f6e9))
+
 # [1.23.0](https://github.com/Carmentis/carmentis-cli/compare/v1.22.6...v1.23.0) (2026-12-15)
 
 
