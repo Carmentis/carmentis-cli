@@ -29,9 +29,6 @@ importers:
       '@noble/hashes':
         specifier: ^2.2.0
         version: 2.2.0
-      carmentis-sdk:
-        specifier: link:../../Users/arnau/AppData/Local/pnpm/global/5/node_modules/@cmts-dev/carmentis-sdk
-        version: link:../../Users/arnau/AppData/Local/pnpm/global/5/node_modules/@cmts-dev/carmentis-sdk
       cbor-x:
         specifier: ^1.6.9
         version: 1.6.9
