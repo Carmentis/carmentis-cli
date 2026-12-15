@@ -75,7 +75,7 @@ export class NodeResetCommand {
                     if (cometbftExists) {
                         const cometbftHome = cometbftPath;
                         const uid = process.env.UID || '1000';
-                        const dockerCommand = `docker run --rm -u ${uid} -v ${cometbftHome}:/cometbft cometbft/cometbft:v0.38.x unsafe-reset-all --home /cometbft`;
+                        const dockerCommand = `docker run --rm -u ${uid} -v ${cometbftHome}:/cometbft cometbft/cometbft:v0.40.1 unsafe-reset-all --home /cometbft`;
 
                         console.log('Executing cometbft unsafe-reset-all...');
                         const success = Binary.execute(dockerCommand, false);

@@ -20,7 +20,7 @@ export class CometBFTBinary {
                 '--rm',
                 '-v', `${resolvedPath}:/cometbft`,
                 '-u', `${os.userInfo().uid.toString()}:${os.userInfo().gid.toString()}`,
-                'cometbft/cometbft:v0.38.x',
+                'cometbft/cometbft:v0.40.1',
                 `${command}`
             ];
 
@@ -47,7 +47,7 @@ export class CometBFTBinary {
                 '--rm',
                 '-v', `${resolvedPath}:/cometbft`,
                 '-u', `${os.userInfo().uid.toString()}:${os.userInfo().gid.toString()}`,
-                'cometbft/cometbft:v0.38.x',
+                'cometbft/cometbft:v0.40.1',
                 'init'
             ];
 

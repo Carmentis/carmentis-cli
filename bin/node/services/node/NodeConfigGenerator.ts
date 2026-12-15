@@ -118,7 +118,7 @@ export class NodeConfigGenerator {
 
                     'node-cometbft': {
                         container_name: 'node-cometbft',
-                        image: 'cometbft/cometbft:v0.38.x',
+                        image: 'cometbft/cometbft:v0.40.1',
                         command: [
                             'start',
                             '--abci',
