@@ -4,6 +4,7 @@
   "description": "Carmentis CLI",
   "author": "Carmentis",
   "license": "Apache-2.0",
+  "repository": "github:Carmentis/carmentis-cli",
   "bin": {
     "cmts": "dist/node/cmts-cli.js",
     "cmts-node": "dist/node/cmts-cli.js node"
