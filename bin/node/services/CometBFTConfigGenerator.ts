@@ -37,8 +37,6 @@ export interface CometbftConfig {
  */
 
 export class CometBFTConfigGenerator {
-
-
     private configTomlEditor: TomlEditor;
     private genesisEditor: JsonEditor;
 

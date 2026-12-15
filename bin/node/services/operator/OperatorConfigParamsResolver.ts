@@ -1,7 +1,5 @@
 import {OperatorConfigGenerationParams} from "./OperatorConfigGenerator";
 import {input} from "@inquirer/prompts";
-import {EndpointTransformer} from "../../utils/EndpointTransformer";
-import {randomBytes} from "node:crypto";
 
 export class OperatorConfigParamsResolver {
     /**

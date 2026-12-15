@@ -1,5 +1,6 @@
 import * as v from 'valibot';
 import {NetworkNodeSchema} from "./NetworksFile";
+
 // Parameters used to generate the Abci config
 export const AbciConfigGenParamsSchema = v.object({
     home: v.string(),

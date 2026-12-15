@@ -1,25 +1,28 @@
-import { NodeConfigGenerationParams} from "./NodeConfigGenerator";
-import {confirm} from "@inquirer/prompts";
-import {input, select, checkbox} from "@inquirer/prompts";
-import {CryptoEncoderFactory} from "@cmts-dev/carmentis-sdk/client";
-import {EndpointTransformer} from "../../utils/EndpointTransformer";
-import path from "node:path";
-import {NetworksStore} from "../networksStore";
-import * as v from 'valibot';
-import {join} from "path";
-import {CMTSToken} from "@cmts-dev/carmentis-sdk/server";
-import {Network, NetworkNode} from "../../types/NetworksFile";
-import {AbstractNodeConfigParamsResolver} from "./AbstractNodeConfigParamsResolver";
+import { CMTSToken } from "@cmts-dev/carmentis-sdk/server";
 import {
-    CometBFTConfig, CometBFTConfigPartial,
-    CometBFTConfigSchema, CometBFTConsensus,
+    Crypto,
+    Base64,
+    Utils,
+    Ed25519PrivateSignatureKey,
+    MLDSA65PrivateSignatureKey,
+} from "@cmts-dev/carmentis-sdk-core";
+import { checkbox, confirm, input, select } from "@inquirer/prompts";
+import * as v from 'valibot';
+import {
+    CometBFTConfigPartial,
+    CometBFTConfigSchema,
     CometBFTConsensusSchema,
-    CometBFTP2P, CometBFTP2PPartial, CometBFTP2PSchema, CometBFTRPCPartial, CometBFTRpcSchema,
-    CometBFTStateSync, CometBFTStateSyncPartial, CometBFTStateSyncSchema
+    CometBFTP2PPartial, CometBFTP2PSchema, CometBFTRPCPartial, CometBFTRpcSchema,
+    CometBFTStateSyncPartial, CometBFTStateSyncSchema
 } from "../../types/CometbftConfig";
-import {NodeInfoService} from "../nodeInfo";
-import {NodeInfoFetcher} from "../../utils/NodeInfoFetcher";
-
+import { Network, NetworkNode } from "../../types/NetworksFile";
+import { EndpointTransformer } from "../../utils/EndpointTransformer";
+import { NodeInfoFetcher } from "../../utils/NodeInfoFetcher";
+import { NetworksStore } from "../networksStore";
+import { NodeInfoService } from "../nodeInfo";
+import { AbstractNodeConfigParamsResolver } from "./AbstractNodeConfigParamsResolver";
+import { NodeConfigGenerationParams } from "./NodeConfigGenerator";
+import { COMET_KEY, CometBFTKeySetupSchema } from "../../types/CometBFTKeySetup";
 
 export class NodeConfigParamsResolver extends AbstractNodeConfigParamsResolver {
 
@@ -33,28 +36,29 @@ export class NodeConfigParamsResolver extends AbstractNodeConfigParamsResolver {
     }
 
     private async generateParams() {
+        // ask for the P2P keys
+        const cometbftP2pKeySetup = await this.askP2pKeySetup();
 
-        // ask the for network
+        // ask for the validator keys
+        const cometbftValidatorKeySetup = await this.askValidatorKeySetup();
+
+        // ask for the network
         const networkNames = await this.store.getNetworkNames();
         const chosenNetworkName = await this.askChoiceAmongKnownNetworks(networkNames);
         const networksStore = new NetworksStore();
         const chosenNetwork = await networksStore.getNetworkByName(chosenNetworkName);
         if (chosenNetwork === undefined) throw new Error(`Network ${chosenNetworkName} not found: Please register the network first.`)
 
-
-        // ask the moniker
+        // ask for the moniker
         const moniker = await this.askMoniker();
 
-        // ask is the new node is a seed or not
+        // ask if the new node is a seed or not
         const isSeed = await this.askCurrentNodeIsSeed();
 
-        // ask the node domain name and endpoints
+        // ask for the node domain name and endpoints
         const hostDomainName = await this.askNodeDomainName();
         const exposedRpcEndpoint = await this.askExposedRpcEndpoint(hostDomainName);
         const exposedP2pEndpoint = await this.askExternalP2PAddr(hostDomainName);
-
-
-
 
         // ask for minimum gas (If running as seed then put irrealistic min gas price)
         const minMicroblockGasInAtomicAccepted = isSeed ?
@@ -80,8 +84,7 @@ export class NodeConfigParamsResolver extends AbstractNodeConfigParamsResolver {
             }
         }
 
-
-        // ask persistent peers
+        // ask for persistent peers
         const belongsToInitialNetwork = this.belongsToNetwork(chosenNetwork, hostDomainName);
         let persistentPeers: NetworkNode[] = [];
         if (belongsToInitialNetwork) {
@@ -91,11 +94,11 @@ export class NodeConfigParamsResolver extends AbstractNodeConfigParamsResolver {
             persistentPeers = await this.askPersistentPeersRcpTcpEndpoint(nodes);
         }
 
-
         // ask for state-sync
         let possibleRpcServers = nodes.filter(node => !node.isSeed);
         let chosenRpcServersForStateSync: NetworkNode[] = [];
-        let trustHeight, trustHash;
+        let trustHeight;
+        let trustHash;
         let enableStateSync = false;
         let specifiedTrustHeight : number | 'last' = 0;// = await this.askTrustHeight();
         const canEnableStateSync = possibleRpcServers.length >= 2;
@@ -139,7 +142,7 @@ export class NodeConfigParamsResolver extends AbstractNodeConfigParamsResolver {
                                     block_hash
                                 } = response;
                                 trustHash = block_hash;
-                                trustHeight = block_height;
+                                trustHeight = Number(block_height);
                                 break;
                             }
                         }
@@ -152,8 +155,6 @@ export class NodeConfigParamsResolver extends AbstractNodeConfigParamsResolver {
                 }
             }
         }
-
-
 
         // halt if trust height or trust hash undefined
         if (trustHeight === undefined || trustHash === undefined) {
@@ -169,7 +170,6 @@ export class NodeConfigParamsResolver extends AbstractNodeConfigParamsResolver {
         const corsAllowedOrigins = await this.askCors();
         const proxyApp = "tcp://node-abci:26658";
         const rpcListeningAddr = "tcp://0.0.0.0:26657"
-
 
         const rpcPartial: CometBFTRPCPartial = {
             cors_allowed_origins: corsAllowedOrigins,
@@ -205,6 +205,11 @@ export class NodeConfigParamsResolver extends AbstractNodeConfigParamsResolver {
             consensus: v.parse(CometBFTConsensusSchema, {})
         }
 
+        const cometbftKeySetup = {
+            p2p: cometbftP2pKeySetup,
+            validator: cometbftValidatorKeySetup,
+        }
+
         const params: NodeConfigGenerationParams = {
             home: this.ensureHome(),
             genesisJson: genesis,
@@ -222,7 +227,8 @@ export class NodeConfigParamsResolver extends AbstractNodeConfigParamsResolver {
                 abciConfigFilename: 'config.toml',
                 min_microblock_gas_price_in_atomics: minMicroblockGasInAtomicAccepted,
             },
-            cometbftConfig: v.parse(CometBFTConfigSchema, cometbftConfig)
+            cometbftConfig: v.parse(CometBFTConfigSchema, cometbftConfig),
+            cometbftKeySetup: v.parse(CometBFTKeySetupSchema, cometbftKeySetup),
         };
         return params;
     }
@@ -234,7 +240,6 @@ export class NodeConfigParamsResolver extends AbstractNodeConfigParamsResolver {
     private selectAllNodesExceptItselfInNet(network: Network, hostname: string): NetworkNode[] {
         return Object.values(network.nodes).filter(f => f.hostname === hostname)
     }
-
 
     private async askCurrentNodeIsSeed() {
         const message = [
@@ -254,9 +259,6 @@ export class NodeConfigParamsResolver extends AbstractNodeConfigParamsResolver {
             default: false,
         });
     }
-
-
-
 
     private async askSeedPeersP2pTcpEndpoint(nodes: NetworkNode[]): Promise<NetworkNode[]> {
         // load the endpoints and raise a message if no seed available
@@ -311,6 +313,102 @@ export class NodeConfigParamsResolver extends AbstractNodeConfigParamsResolver {
         return chosenRpcServers;
     }
 
+    private async askP2pKeySetup() {
+        const choices = [
+            { value: "none", name: "Keep existing keys (or let CometBFT create them)" },
+            { value: "ed25519", name: "Create ed25519 keys" },
+        ];
+        const res = await select<string>({
+            message: 'Select which p2p keys should be created',
+            choices,
+        });
+
+        switch (res) {
+            case "none": {
+                return null;
+            }
+            case "ed25519": {
+                const { privKey } = await this.createEd25519Keys();
+                return {
+                    priv_key: { type: COMET_KEY.PRIVKEY_ED25519, value: privKey },
+                };
+            }
+        }
+    }
+
+    private async askValidatorKeySetup() {
+        const choices = [
+            { value: "none", name: "Keep existing keys (or let CometBFT create them)" },
+            { value: "ed25519", name: "Create ed25519 keys (not post-quantum resistant)" },
+            { value: "mldsa65", name: "Create ml-dsa-65 keys (post-quantum resistant)" },
+        ];
+        const res = await select<string>({
+            message: 'Select which validator keys should be created',
+            choices,
+        });
+
+        switch (res) {
+            case "none": {
+                return null;
+            }
+            case "ed25519": {
+                const { pubKey, privKey, address } = await this.createEd25519Keys();
+                return {
+                    address,
+                    pub_key: { type: COMET_KEY.PUBKEY_ED25519, value: pubKey },
+                    priv_key: { type: COMET_KEY.PRIVKEY_ED25519, value: privKey },
+                };
+            }
+            case "mldsa65": {
+                const { pubKey, privKey, address } = await this.createMldsa65Keys();
+                return {
+                    address,
+                    pub_key: { type: COMET_KEY.PUBKEY_MLDSA65, value: pubKey },
+                    priv_key: { type: COMET_KEY.PRIVKEY_MLDSA65, value: privKey },
+                };
+            }
+        }
+    }
+
+    private async createEd25519Keys() {
+        const privKey = Ed25519PrivateSignatureKey.gen();
+        const privKeyAsBytes = privKey.getPrivateKeyAsBytes();
+        const pubKey = await privKey.getPublicKey();
+        const pubKeyAsBytes = await pubKey.getPublicKeyAsBytes();
+        const address = this.getCometAdressFromPublicKey(pubKeyAsBytes);
+        const cometPrivKeyAsBytes = new Uint8Array(64);
+        cometPrivKeyAsBytes.set(privKeyAsBytes, 0);
+        cometPrivKeyAsBytes.set(pubKeyAsBytes, 32);
+
+        return {
+            pubKey: this.toBase64(pubKeyAsBytes),
+            privKey: this.toBase64(cometPrivKeyAsBytes),
+            address,
+        };
+    }
+
+    private async createMldsa65Keys() {
+        const privKey = await MLDSA65PrivateSignatureKey.gen();
+        const privKeyAsBytes = privKey.getSignatureKeyAsBytes();
+        const pubKey = await privKey.getPublicKey();
+        const pubKeyAsBytes = await pubKey.getPublicKeyAsBytes();
+        const address = this.getCometAdressFromPublicKey(pubKeyAsBytes);
+
+        return {
+            pubKey: this.toBase64(pubKeyAsBytes),
+            privKey: this.toBase64(privKeyAsBytes),
+            address,
+        };
+    }
+
+    private getCometAdressFromPublicKey(pubKey: Uint8Array) {
+        const rawAddress = Crypto.Hashes.sha256AsBinary(pubKey).slice(0, 20);
+        return Utils.binaryToHexa(rawAddress);
+    }
+
+    private toBase64(data: Uint8Array) {
+        return Base64.encodeBinary(data, Base64.BASE64, true);
+    }
 
     private askChoiceAmongKnownNetworks(networks: string[]) {
         return select<string>({

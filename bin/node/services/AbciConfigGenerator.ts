@@ -1,17 +1,10 @@
-import * as TOML from '@iarna/toml';
 import { TomlExporter } from '../utils/TomlExporter';
 import { join } from 'path';
-import {input} from '@inquirer/prompts';
-import {CMTSToken} from "@cmts-dev/carmentis-sdk/server";
 import * as v from 'valibot';
 import {AbciConfigGenParams} from "../types/NodeConfigGenParams";
 import {AbciConfigSchema} from "../types/AbciConfig";
 
-
-
-
 // The final ABCI config type
-
 
 export class AbciConfigGenerator {
 

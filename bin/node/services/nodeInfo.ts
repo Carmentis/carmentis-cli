@@ -1,5 +1,4 @@
-import { NetworksStore } from './networksStore';
-import {Network, NetworkNode, NetworksFile} from "../types/NetworksFile";
+import {Network, NetworkNode} from "../types/NetworksFile";
 
 
 function withDefaultEndpoints(

@@ -1,6 +1,11 @@
 packages:
-  - '.'
-minimumReleaseAge: 0
+  - .
+
 allowBuilds:
   cbor-extract: true
   classic-level: true
+
+minimumReleaseAge: 0
+
+overrides:
+  '@cmts-dev/carmentis-sdk-core': link:../../Users/arnau/AppData/Local/pnpm/global/5/node_modules/@cmts-dev/carmentis-sdk-core

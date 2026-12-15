@@ -8,7 +8,6 @@ import {
     Hash,
     SectionType,
     CMTSToken,
-    SectionLabel
 } from "@cmts-dev/carmentis-sdk-core";
 
 export class SwitchKeyCommand {

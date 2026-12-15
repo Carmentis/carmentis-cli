@@ -1,10 +1,10 @@
 import { execSync } from 'child_process';
-import * as querystring from 'node:querystring';
 
 export class Binary {
     static isBinaryAvailable(binary: string): boolean {
         try {
-            execSync(`which ${binary}`, { stdio: 'ignore' });
+            const command = process.platform === 'win32' ? 'where' : 'which';
+            execSync(`${command} ${binary}`, { stdio: 'ignore' });
             return true;
         } catch {
             return false;

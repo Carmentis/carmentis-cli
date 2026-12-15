@@ -1,5 +1,3 @@
-import { promises as fs } from 'fs';
-import * as path from 'path';
 import {FileManager} from "./FileManager";
 
 export class DotEnvExporter {

@@ -1,9 +1,7 @@
-import { join, resolve } from 'path';
+import { join } from 'path';
 import path from "node:path";
 import {FileManager} from "../../utils/FileManager";
 import {FileDownloader} from "../../utils/FileDownloader";
-import {TomlExporter} from "../../utils/TomlExporter";
-import {DotEnvExporter} from "../../utils/DotEnvExporter";
 
 export interface OperatorConfigGenerationParams {
     generateAt: string,

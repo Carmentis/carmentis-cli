@@ -1,9 +1,8 @@
 import { NodeConfigGenerationParams} from "./NodeConfigGenerator";
 import {confirm} from "@inquirer/prompts";
-import {input, select, checkbox} from "@inquirer/prompts";
+import {input, select} from "@inquirer/prompts";
 import {CryptoEncoderFactory, Secp256k1PrivateSignatureKey} from "@cmts-dev/carmentis-sdk/client";
 import {EndpointTransformer} from "../../utils/EndpointTransformer";
-import path from "node:path";
 import {NetworksStore} from "../networksStore";
 import {AbstractNodeConfigParamsResolver} from "./AbstractNodeConfigParamsResolver";
 import {CometBFTConfigSchema} from "../../types/CometbftConfig";
@@ -86,8 +85,6 @@ export class GenesisNodeConfigParamsResolver extends AbstractNodeConfigParamsRes
         const proxyApp = "tcp://node-abci:26658";
         const rpcListeningAddr = "tcp://0.0.0.0:26657"
 
-
-
         const params: NodeConfigGenerationParams = {
             home: this.ensureHome(),
             shouldDownload: {
@@ -126,7 +123,11 @@ export class GenesisNodeConfigParamsResolver extends AbstractNodeConfigParamsRes
                 },
                 stateSync: undefined,
                 consensus: {}
-            })
+            }),
+            cometbftKeySetup: {
+                p2p: null,
+                validator: null,
+            },
         };
         return params;
     }
