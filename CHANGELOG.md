@@ -1,3 +1,10 @@
+# [1.25.0](https://github.com/Carmentis/carmentis-cli/compare/v1.24.0...v1.25.0) (2026-12-15)
+
+
+### Features
+
+* add CLI version command ([455537b](https://github.com/Carmentis/carmentis-cli/commit/455537b280f84fb9c950f94a2b51c3bd8f24ea17))
+
 # [1.24.0](https://github.com/Carmentis/carmentis-cli/compare/v1.23.0...v1.24.0) (2026-12-15)
 
 
