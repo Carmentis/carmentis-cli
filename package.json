@@ -1,6 +1,6 @@
 {
   "name": "@cmts-dev/carmentis-cli",
-  "version": "1.22.6",
+  "version": "1.23.0",
   "description": "Carmentis CLI",
   "author": "Carmentis",
   "license": "Apache-2.0",

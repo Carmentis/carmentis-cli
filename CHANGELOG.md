@@ -1,3 +1,22 @@
+# [1.23.0](https://github.com/Carmentis/carmentis-cli/compare/v1.22.6...v1.23.0) (2026-12-15)
+
+
+### Bug Fixes
+
+* **ci:** add release workflow permissions ([c7f4e35](https://github.com/Carmentis/carmentis-cli/commit/c7f4e35d11834a16d4d70ab08ecdcd58b4bd4a44))
+* **ci:** CLI ([30b7130](https://github.com/Carmentis/carmentis-cli/commit/30b71307ee27e880c2c977f92ff562f78d95b515))
+* **ci:** missing pnpm bin ([bc44f8e](https://github.com/Carmentis/carmentis-cli/commit/bc44f8edfbb8b90ee07a8af622d09e2e8712b152))
+* **ci:** trusted provider cli ([72cfb01](https://github.com/Carmentis/carmentis-cli/commit/72cfb0179860cd15f1ac50abb793d61a938921eb))
+* **ci:** update semantic release ([4596951](https://github.com/Carmentis/carmentis-cli/commit/4596951be1f086974275c5243d453d82aa20280f))
+* **deps:** use published `carmentis-sdk-core` dependency and update semantic release ([b6e95c1](https://github.com/Carmentis/carmentis-cli/commit/b6e95c1fdc5e0bfe7e08bc249f789710b23d12d4))
+* fixed the table prefix format (uppercase hexa); fixed the schemas ([4b73aba](https://github.com/Carmentis/carmentis-cli/commit/4b73aba6ff3bd8dd8e5125923255e3ec6e68fef4))
+
+
+### Features
+
+* added a LevelDB shell ([5818a4f](https://github.com/Carmentis/carmentis-cli/commit/5818a4f4f116e57dee26e130efebc90f7e459946))
+* added node key configuration to init-config ([ced7d80](https://github.com/Carmentis/carmentis-cli/commit/ced7d80ec6f7b5c754e1ed39f9d41b541ac4c5c5))
+
 ## [1.22.6](https://github.com/Carmentis/carmentis-cli/compare/v1.22.5...v1.22.6) (2026-08-06)
 
 
