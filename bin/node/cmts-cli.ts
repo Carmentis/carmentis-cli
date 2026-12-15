@@ -12,6 +12,7 @@ import updateNotifier from 'update-notifier';
 import packageJson from '../../package.json';
 import {CometBFTCommand} from "./commands/CometBFTCommand";
 import {SwitchKeyCommand} from "./commands/SwitchKeyCommand";
+import {VersionSubCommand} from "./commands/VersionSubCommand";
 
 
 // Checks for available update and returns an instance
@@ -43,6 +44,7 @@ const bootstrap = async () => {
     NodeCommand.register(program);
     OperatorCommand.register(program);
     SwitchKeyCommand.register(program);
+    VersionSubCommand.register(program);
     new NetworksCommand().register(program);
     new DockerCommand().register(program);
     CryptoCommand.register(program);
