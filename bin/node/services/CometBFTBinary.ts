@@ -6,9 +6,23 @@ import {FileManager} from "../utils/FileManager";
 import * as os from 'os';
 
 
+export const COMETBFT_VERSIONS = ['0.38', '0.40'] as const;
+export type CometBFTVersion = typeof COMETBFT_VERSIONS[number];
+export const DEFAULT_COMETBFT_VERSION: CometBFTVersion = '0.40';
+
+// docker image tag of each supported CometBFT version
+const COMETBFT_IMAGE_TAGS: Record<CometBFTVersion, string> = {
+    '0.38': 'v0.38.x',
+    '0.40': 'v0.40.1',
+};
+
 export class CometBFTBinary {
 
-    static execute(command: string, home:string = ".", executeInDocker: boolean = true) {
+    static getDockerImage(version: CometBFTVersion = DEFAULT_COMETBFT_VERSION): string {
+        return `cometbft/cometbft:${COMETBFT_IMAGE_TAGS[version]}`;
+    }
+
+    static execute(command: string, home:string = ".", executeInDocker: boolean = true, version: CometBFTVersion = DEFAULT_COMETBFT_VERSION) {
         if (executeInDocker) {
             const resolvedPath = path.resolve(home);
             if (!fs.existsSync(resolvedPath)) {
@@ -20,7 +34,7 @@ export class CometBFTBinary {
                 '--rm',
                 '-v', `${resolvedPath}:/cometbft`,
                 '-u', `${os.userInfo().uid.toString()}:${os.userInfo().gid.toString()}`,
-                'cometbft/cometbft:v0.40.1',
+                this.getDockerImage(version),
                 `${command}`
             ];
 
@@ -34,7 +48,7 @@ export class CometBFTBinary {
             Binary.execute(command);
         }
     }
-    static executeInit(home: string, executeInDocker: boolean = true) {
+    static executeInit(home: string, executeInDocker: boolean = true, version: CometBFTVersion = DEFAULT_COMETBFT_VERSION) {
         if (executeInDocker) {
             // we ensure the provided home is a folder (or create it if not exists)
             const resolvedPath = path.resolve(home);
@@ -47,7 +61,7 @@ export class CometBFTBinary {
                 '--rm',
                 '-v', `${resolvedPath}:/cometbft`,
                 '-u', `${os.userInfo().uid.toString()}:${os.userInfo().gid.toString()}`,
-                'cometbft/cometbft:v0.40.1',
+                this.getDockerImage(version),
                 'init'
             ];
 

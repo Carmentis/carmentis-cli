@@ -6,8 +6,14 @@ import {CometBftKeySchema, CometBftPubKeySchema, ValidatorKeySchema} from "../ty
 import { readFileSync } from "fs";
 import {sha256, sha512} from "@noble/hashes/sha2.js";
 import {hashes} from "@noble/ed25519";
-import {CometBFTBinary} from "../services/CometBFTBinary";
+import {CometBFTBinary, COMETBFT_VERSIONS, DEFAULT_COMETBFT_VERSION, CometBFTVersion} from "../services/CometBFTBinary";
 hashes.sha512 = sha512;
+
+function versionOption() {
+    return new commander.Option('--cometbft-version <version>', 'CometBFT version of the docker image to use')
+        .choices(COMETBFT_VERSIONS)
+        .default(DEFAULT_COMETBFT_VERSION);
+}
 
 export class CometBFTCommand {
     constructor() {
@@ -94,17 +100,19 @@ export class CometBFTCommand {
 
         comet
             .command("show-node-id")
-            .action(async () => {
+            .addOption(versionOption())
+            .action(async (options: { cometbftVersion: CometBFTVersion }) => {
                 await SafeCommandRunner.safeRun(async () => {
-                    CometBFTBinary.execute("show-node-id")
+                    CometBFTBinary.execute("show-node-id", ".", true, options.cometbftVersion)
                 });
             })
 
         comet
             .command("show-validator")
-            .action(async () => {
+            .addOption(versionOption())
+            .action(async (options: { cometbftVersion: CometBFTVersion }) => {
                 await SafeCommandRunner.safeRun(async () => {
-                    CometBFTBinary.execute("show-validator")
+                    CometBFTBinary.execute("show-validator", ".", true, options.cometbftVersion)
                 });
             })
 
