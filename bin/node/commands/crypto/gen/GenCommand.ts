@@ -1,5 +1,5 @@
 import commander from "commander";
-import {CryptoEncoderFactory, SignatureSchemeId, WalletCrypto} from "@cmts-dev/carmentis-sdk/client";
+import {CryptoEncoderFactory, SignatureSchemeId, WalletCrypto} from "@cmts-dev/carmentis-sdk-core";
 
 export class GenCommand {
     static register(program: commander.Command) {
@@ -20,7 +20,7 @@ export class GenCommand {
             .action(async (options) => {
                 const walletCrypto = WalletCrypto.parseFromString(options.fromSeed);
                 const sigEncoder = CryptoEncoderFactory.defaultStringSignatureEncoder();
-                const walletPrivateKey = walletCrypto.getPrivateSignatureKey(SignatureSchemeId.SECP256K1);
+                const walletPrivateKey = await walletCrypto.getDefaultAccountCrypto().getPrivateSignatureKey(SignatureSchemeId.SECP256K1);
                 const walletPublicKey = await walletPrivateKey.getPublicKey();
                 console.log(await sigEncoder.encodePrivateKey(walletPrivateKey));
                 console.log(await sigEncoder.encodePublicKey(walletPublicKey));

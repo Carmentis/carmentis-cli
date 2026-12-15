@@ -8,7 +8,7 @@ import {
     type PrivateSignatureKey,
     Secp256k1PrivateSignatureKey,
     SignatureSchemeId,
-} from '@cmts-dev/carmentis-sdk/client';
+} from '@cmts-dev/carmentis-sdk-core';
 
 export class KeygenCommand {
     static register(program: commander.Command) {

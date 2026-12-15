@@ -1,6 +1,6 @@
 import path from "node:path";
 import {confirm, input} from "@inquirer/prompts";
-import {CMTSToken} from "@cmts-dev/carmentis-sdk/server";
+import {CMTSToken} from "@cmts-dev/carmentis-sdk-core";
 import {join} from "path";
 import {EndpointTransformer} from "../../utils/EndpointTransformer";
 

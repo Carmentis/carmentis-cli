@@ -1,6 +1,6 @@
 import commander from "commander";
 import {SafeCommandRunner} from "../safeCommandRunner";
-import {CMTSToken, TokenUnit} from "@cmts-dev/carmentis-sdk/server";
+import {CMTSToken, TokenUnit} from "@cmts-dev/carmentis-sdk-core";
 
 export class ConvertTokenCommand {
     static register(program: commander.Command) {

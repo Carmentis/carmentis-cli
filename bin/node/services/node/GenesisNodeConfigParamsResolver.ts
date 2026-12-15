@@ -1,7 +1,7 @@
 import { NodeConfigGenerationParams} from "./NodeConfigGenerator";
 import {confirm} from "@inquirer/prompts";
 import {input, select} from "@inquirer/prompts";
-import {CryptoEncoderFactory, Secp256k1PrivateSignatureKey} from "@cmts-dev/carmentis-sdk/client";
+import {CryptoEncoderFactory, Secp256k1PrivateSignatureKey} from "@cmts-dev/carmentis-sdk-core";
 import {EndpointTransformer} from "../../utils/EndpointTransformer";
 import {NetworksStore} from "../networksStore";
 import {AbstractNodeConfigParamsResolver} from "./AbstractNodeConfigParamsResolver";

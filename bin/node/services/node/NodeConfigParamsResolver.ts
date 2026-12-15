@@ -1,4 +1,4 @@
-import { CMTSToken } from "@cmts-dev/carmentis-sdk/server";
+import { CMTSToken } from "@cmts-dev/carmentis-sdk-core";
 import {
     Crypto,
     Base64,
